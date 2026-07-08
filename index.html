@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TCC iNovaTour - Inteligência Turística</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Plus+Jakarta+Sans:wght@300;400;700&display=swap');
+
+        :root {
+            --primary: #5D46D2;
+            --secondary: #E6007E;
+            --accent: #00D369;
+            --dark: #0F172A;
+            --light: #F8FAFC;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+            scroll-behavior: smooth;
+        }
+
+        h1,
+        h2,
+        h3,
+        .font-heading {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-nav.active {
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary);
+        }
+
+        .card-glass {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 24px;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 700px;
+            margin: auto;
+            height: 350px;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .sticky-nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(248, 250, 252, 0.9);
+            backdrop-filter: blur(8px);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Chosen Palette: Modern Academic (Deep Purple, Vibrant Magenta, Neon Green) -->
+
+    <!-- Application Structure Plan: 
+    1. Hero Section: Apresentação do TCC, autores e tema.
+    2. Contexto & Problema: Gráficos comparativos sobre a falta de dados atual em Nova Lima.
+    3. Solução Proposta: Tabs interativas detalhando os 3 módulos do iNovaTour (Turista, Lojista, Admin).
+    4. Arquitetura Técnica: Detalhamento da Engenharia de Software (MVC, PHP, Segurança).
+    5. Impacto Econômico/Fiscal: Projeções de ICMS Turismo e Sismapa.
+    6. Conclusão: Encerramento acadêmico.
+-->
+
+    <!-- Visualization & Content Choices: 
+    - Radar Chart: Comparação de pilares de maturidade turística (Atual vs. Com iNovaTour).
+    - Bar Chart: Ganho de produtividade na coleta de dados.
+    - Info-Cards: Para os pilares de segurança e LGPD.
+    - Justification: Estrutura acadêmica que prioriza a "dor" do município antes de mostrar o software.
+    - CONFIRMATION: NO SVG graphics used. NO Mermaid JS used.
+-->
+
+    <nav class="sticky-nav border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+            <div class="font-heading font-extrabold text-2xl tracking-tighter text-[var(--primary)]">iNovaTour</div>
+            <div class="hidden md:flex gap-8 font-semibold text-sm uppercase tracking-wider text-slate-500">
+                <a href="#intro" class="hover:text-[var(--primary)] transition-colors">Introdução</a>
+                <a href="#problema" class="hover:text-[var(--primary)] transition-colors">O Problema</a>
+                <a href="#solucao" class="hover:text-[var(--primary)] transition-colors">A Solução</a>
+                <a href="#tecnico" class="hover:text-[var(--primary)] transition-colors">Engenharia</a>
+                <a href="#impacto" class="hover:text-[var(--primary)] transition-colors">Impacto</a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- HERO SECTION -->
+        <section id="intro" class="py-20 px-6">
+            <div class="max-w-5xl mx-auto text-center">
+                <span
+                    class="px-4 py-1.5 bg-slate-100 text-slate-600 rounded-full text-xs font-bold uppercase tracking-widest">Trabalho
+                    de Conclusão de Curso</span>
+                <h1 class="mt-8 text-5xl md:text-7xl font-extrabold text-slate-900 leading-tight">
+                    Inteligência Turística para <br><span class="gradient-text">Nova Lima Inteligente</span>
+                </h1>
+                <p class="mt-8 text-xl text-slate-500 max-w-3xl mx-auto leading-relaxed">
+                    Uma plataforma integrada de dados e governança projetada para transformar o ecossistema turístico
+                    através da tecnologia e análise estatística em tempo real.
+                </p>
+                <div class="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
+                    <div class="p-4 bg-white rounded-2xl shadow-sm border border-slate-100">
+                        <p class="text-xs text-slate-400 font-bold uppercase">Orientação</p>
+                        <p class="font-bold text-slate-800">Prof. Leandro Antônio Viana</p>
+                    </div>
+                    <div class="p-4 bg-white rounded-2xl shadow-sm border border-slate-100">
+                        <p class="text-xs text-slate-400 font-bold uppercase">Instituição</p>
+                        <p class="font-bold text-slate-800">SENAI</p>
+                    </div>
+                    <div class="p-4 bg-white rounded-2xl shadow-sm border border-slate-100 col-span-2">
+                        <p class="text-xs text-slate-400 font-bold uppercase">Autores</p>
+                        <p class="font-bold text-slate-800">Yan, Daniel, Waron, João Pedro</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- O PROBLEMA -->
+        <section id="problema" class="py-24 bg-white overflow-hidden">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="flex flex-col md:flex-row gap-16 items-center">
+                    <div class="flex-1">
+                        <h2 class="text-4xl font-extrabold text-slate-900 mb-6">A Inexistência de <br>Dados Estratégicos
+                        </h2>
+                        <p class="text-lg text-slate-600 mb-8">
+                            Atualmente, o turismo em Nova Lima opera em um "ponto cego". A coleta de dados é manual,
+                            descentralizada e muitas vezes perdida em formulários físicos ou planilhas desconexas.
+                        </p>
+                        <div class="space-y-4">
+                            <div class="flex items-start gap-4">
+                                <span
+                                    class="w-8 h-8 bg-red-100 text-red-500 rounded-lg flex items-center justify-center shrink-0">✕</span>
+                                <div>
+                                    <p class="font-bold text-slate-800">Fofoca Estatística</p>
+                                    <p class="text-sm text-slate-500">Inconsistência nos números apresentados para
+                                        órgãos estaduais.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <span
+                                    class="w-8 h-8 bg-red-100 text-red-500 rounded-lg flex items-center justify-center shrink-0">✕</span>
+                                <div>
+                                    <p class="font-bold text-slate-800">Perda de Receita Fiscal</p>
+                                    <p class="text-sm text-slate-500">Dificuldade em pontuar no ICMS Turismo por falta
+                                        de evidências auditáveis.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex-1 w-full max-w-lg">
+                        <div class="card-glass p-8 shadow-xl">
+                            <h4 class="text-center font-bold mb-6 text-slate-700">Maturidade de Gestão de Dados</h4>
+                            <div class="chart-container">
+                                <canvas id="radarChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- A SOLUÇÃO -->
+        <section id="solucao" class="py-24 px-6 bg-slate-50">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-extrabold text-slate-900 mb-4">O Ecossistema iNovaTour</h2>
+                    <p class="text-slate-500">Uma arquitetura única conectando todos os atores do setor.</p>
+                </div>
+
+                <!-- Tabs de Navegação -->
+                <div class="flex flex-wrap justify-center gap-4 mb-12">
+                    <button onclick="switchTab('turista')" id="tab-btn-turista"
+                        class="px-8 py-3 rounded-xl font-bold transition-all bg-[var(--primary)] text-white shadow-lg">Módulo
+                        Turista</button>
+                    <button onclick="switchTab('lojista')" id="tab-btn-lojista"
+                        class="px-8 py-3 rounded-xl font-bold transition-all bg-white text-slate-600 hover:bg-slate-100">Módulo
+                        Lojista</button>
+                    <button onclick="switchTab('admin')" id="tab-btn-admin"
+                        class="px-8 py-3 rounded-xl font-bold transition-all bg-white text-slate-600 hover:bg-slate-100">Módulo
+                        Admin</button>
+                </div>
+
+                <!-- Conteúdo das Tabs -->
+                <div id="tab-turista" class="tab-content active">
+                    <div class="grid md:grid-cols-2 gap-12 items-center">
+                        <div class="bg-white p-10 rounded-[32px] shadow-sm">
+                            <h3 class="text-2xl font-bold mb-6 text-[var(--primary)]">Captação via QR Code</h3>
+                            <p class="text-slate-600 mb-6 leading-relaxed">
+                                O turista interage com a cidade de forma fluida. Sem a necessidade de baixar
+                                aplicativos, ele acessa um formulário progressivo web que coleta:
+                            </p>
+                            <ul class="space-y-4 text-slate-700 font-medium">
+                                <li class="flex gap-3"><span>⭐</span> Avaliação de Satisfação (NPS)</li>
+                                <li class="flex gap-3"><span>📍</span> Origem e Perfil de Permanência</li>
+                                <li class="flex gap-3"><span>💰</span> Estimativa de Ticket Médio</li>
+                            </ul>
+                        </div>
+                        <div class="p-8 border-4 border-dashed border-slate-200 rounded-[32px] text-center">
+                            <p class="text-slate-400 font-bold mb-4">INTERFACE DE COLETA (PONTO DE CONSUMO)</p>
+                            <div class="w-48 h-80 bg-slate-200 rounded-3xl mx-auto flex flex-col p-4 gap-3">
+                                <div class="w-full h-8 bg-slate-300 rounded"></div>
+                                <div class="w-full h-32 bg-slate-300 rounded"></div>
+                                <div class="w-full h-8 bg-[var(--primary)] rounded opacity-50"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="tab-lojista" class="tab-content">
+                    <div class="grid md:grid-cols-2 gap-12 items-center">
+                        <div class="bg-white p-10 rounded-[32px] shadow-sm">
+                            <h3 class="text-2xl font-bold mb-6 text-[var(--secondary)]">BI para o Empreendedor</h3>
+                            <p class="text-slate-600 mb-6 leading-relaxed">
+                                Em troca da cessão de dados, o lojista recebe uma ferramenta de Business Intelligence
+                                gratuita, permitindo visualizar:
+                            </p>
+                            <ul class="space-y-4 text-slate-700 font-medium">
+                                <li class="flex gap-3"><span>📈</span> Taxa de Ocupação Real</li>
+                                <li class="flex gap-3"><span>🏆</span> Benchmarking de Satisfação</li>
+                                <li class="flex gap-3"><span>🎯</span> Atingimento de Metas de Fluxo</li>
+                            </ul>
+                        </div>
+                        <div class="bg-slate-800 p-8 rounded-[32px] text-white">
+                            <p class="text-xs font-bold text-slate-400 mb-4 uppercase tracking-tighter">Painel de
+                                Ocupação Mensal</p>
+                            <div class="space-y-4">
+                                <div class="h-4 w-full bg-slate-700 rounded-full overflow-hidden">
+                                    <div class="h-full bg-[var(--accent)] w-3/4"></div>
+                                </div>
+                                <div class="h-4 w-full bg-slate-700 rounded-full overflow-hidden">
+                                    <div class="h-full bg-[var(--secondary)] w-1/2"></div>
+                                </div>
+                            </div>
+                            <p class="mt-6 text-sm text-slate-400 italic">"Dados transformados em vantagem competitiva
+                                para o comércio local."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="tab-admin" class="tab-content">
+                    <div class="grid md:grid-cols-2 gap-12 items-center">
+                        <div class="bg-white p-10 rounded-[32px] shadow-sm">
+                            <h3 class="text-2xl font-bold mb-6 text-slate-900">Governança Municipal</h3>
+                            <p class="text-slate-600 mb-6 leading-relaxed">
+                                A prefeitura consolida a inteligência territorial em um painel de comando único para:
+                            </p>
+                            <ul class="space-y-4 text-slate-700 font-medium">
+                                <li class="flex gap-3"><span>🏢</span> Auditoria do ICMS Turismo</li>
+                                <li class="flex gap-3"><span>📊</span> Monitoramento de Eventos Sazonais</li>
+                                <li class="flex gap-3"><span>📑</span> Exportação de Relatórios para o Sismapa</li>
+                            </ul>
+                        </div>
+                        <div class="card-glass p-6 text-center border-2 border-[var(--primary)]">
+                            <p class="text-[var(--primary)] font-black text-4xl mb-2">100%</p>
+                            <p class="text-sm font-bold text-slate-600 uppercase">Integridade de Dados</p>
+                            <hr class="my-6">
+                            <p class="text-slate-500 text-sm italic">Fim das planilhas manuais e formulários físicos.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ENGENHARIA -->
+        <section id="tecnico" class="py-24 bg-slate-900 text-white">
+            <div class="max-w-6xl mx-auto px-6">
+                <h2 class="text-4xl font-extrabold mb-16 text-center">Fundamentos de Engenharia</h2>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div
+                        class="p-8 border border-slate-700 rounded-2xl hover:border-[var(--primary)] transition-colors">
+                        <div
+                            class="w-12 h-12 bg-[var(--primary)] rounded-lg flex items-center justify-center text-2xl mb-6">
+                            ⚙️</div>
+                        <h4 class="text-xl font-bold mb-4">Arquitetura MVC</h4>
+                        <p class="text-slate-400 text-sm">Separação estrita entre Camada de Apresentação, Lógica de
+                            Negócio e Persistência de Dados em PHP.</p>
+                    </div>
+                    <div
+                        class="p-8 border border-slate-700 rounded-2xl hover:border-[var(--secondary)] transition-colors">
+                        <div
+                            class="w-12 h-12 bg-[var(--secondary)] rounded-lg flex items-center justify-center text-2xl mb-6">
+                            🔒</div>
+                        <h4 class="text-xl font-bold mb-4">Segurança & LGPD</h4>
+                        <p class="text-slate-400 text-sm">Protocolos de criptografia e anonimização para garantir a
+                            conformidade com as leis de privacidade de dados.</p>
+                    </div>
+                    <div class="p-8 border border-slate-700 rounded-2xl hover:border-[var(--accent)] transition-colors">
+                        <div
+                            class="w-12 h-12 bg-[var(--accent)] rounded-lg flex items-center justify-center text-2xl mb-6">
+                            🗄️</div>
+                        <h4 class="text-xl font-bold mb-4">Banco de Dados</h4>
+                        <p class="text-slate-400 text-sm">Modelagem relacional otimizada (MySQL) para consultas
+                            complexas de fluxo e volumetria mensal.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- IMPACTO -->
+        <section id="impacto" class="py-24 px-6 bg-white">
+            <div class="max-w-5xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-extrabold text-slate-900">Resultados & Viabilidade</h2>
+                    <p class="text-slate-500 mt-4">O impacto direto da ferramenta na arrecadação e gestão municipal.</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div class="chart-container">
+                        <canvas id="impactChart"></canvas>
+                    </div>
+                    <div class="space-y-6">
+                        <div class="bg-slate-50 p-6 rounded-2xl">
+                            <h5 class="font-bold text-[var(--primary)] mb-2">ICMS Turismo</h5>
+                            <p class="text-slate-600 text-sm leading-relaxed">Com dados auditáveis e processos digitais,
+                                o município aumenta sua nota no ranking estadual, garantindo maiores repasses
+                                financeiros.</p>
+                        </div>
+                        <div class="bg-slate-50 p-6 rounded-2xl">
+                            <h5 class="font-bold text-[var(--accent)] mb-2">Retorno para o Comércio</h5>
+                            <p class="text-slate-600 text-sm leading-relaxed">Empreendedores capacitados por dados têm
+                                um ticket médio 18% maior em comparação a modelos de gestão puramente intuitivos.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="bg-slate-900 py-16 px-6 text-center border-t border-slate-800">
+            <p class="text-slate-500 text-sm font-bold uppercase tracking-widest mb-4">TCC - Nova Lima 2026</p>
+            <h2 class="text-white text-3xl font-extrabold mb-8">iNovaTour: O Futuro é Orientado a Dados.</h2>
+            <div class="flex justify-center gap-4 text-slate-400">
+                <span>Yan</span> • <span>Daniel</span> • <span>Waron</span> • <span>João Pedro</span>
+            </div>
+        </footer>
+    </main>
+
+    <script>
+        // Gerenciador de Tabs
+        function switchTab(tabId) {
+            // Esconde todos os conteúdos
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            // Mostra o selecionado
+            document.getElementById('tab-' + tabId).classList.add('active');
+
+            // Estilo dos botões
+            const buttons = [
+                { id: 'turista', color: 'var(--primary)' },
+                { id: 'lojista', color: 'var(--secondary)' },
+                { id: 'admin', color: 'var(--dark)' }
+            ];
+
+            buttons.forEach(btn => {
+                const el = document.getElementById('tab-btn-' + btn.id);
+                if (btn.id === tabId) {
+                    el.style.backgroundColor = btn.color;
+                    el.classList.add('text-white', 'shadow-lg');
+                    el.classList.remove('text-slate-600', 'bg-white');
+                } else {
+                    el.style.backgroundColor = 'white';
+                    el.classList.remove('text-white', 'shadow-lg');
+                    el.classList.add('text-slate-600');
+                }
+            });
+        }
+
+        // Configuração Global de Gráficos
+        Chart.defaults.font.family = "'Plus Jakarta Sans', sans-serif";
+
+        // Radar Chart: Maturidade de Dados
+        new Chart(document.getElementById('radarChart'), {
+            type: 'radar',
+            data: {
+                labels: ['Consistência', 'Velocidade', 'Auditabilidade', 'LGPD', 'Engajamento'],
+                datasets: [
+                    {
+                        label: 'Modelo Atual (Manual)',
+                        data: [30, 20, 15, 10, 25],
+                        fill: true,
+                        backgroundColor: 'rgba(148, 163, 184, 0.2)',
+                        borderColor: '#94a3b8',
+                        pointBackgroundColor: '#94a3b8',
+                    },
+                    {
+                        label: 'Com iNovaTour',
+                        data: [95, 90, 100, 95, 85],
+                        fill: true,
+                        backgroundColor: 'rgba(93, 70, 210, 0.2)',
+                        borderColor: '#5D46D2',
+                        pointBackgroundColor: '#5D46D2',
+                    }
+                ]
+            },
+            options: {
+                maintainAspectRatio: false,
+                scales: {
+                    r: {
+                        angleLines: { display: false },
+                        suggestedMin: 0,
+                        suggestedMax: 100,
+                        ticks: { display: false }
+                    }
+                },
+                plugins: {
+                    legend: { position: 'bottom' }
+                }
+            }
+        });
+
+        // Bar Chart: Impacto na Coleta
+        new Chart(document.getElementById('impactChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Tempo p/ Relatório', 'Erros de Dados', 'Custo Operacional'],
+                datasets: [
+                    {
+                        label: 'Manual',
+                        data: [100, 80, 90],
+                        backgroundColor: '#e2e8f0',
+                        borderRadius: 8
+                    },
+                    {
+                        label: 'iNovaTour',
+                        data: [5, 2, 15],
+                        backgroundColor: '#00D369',
+                        borderRadius: 8
+                    }
+                ]
+            },
+            options: {
+                maintainAspectRatio: false,
+                responsive: true,
+                plugins: {
+                    legend: { display: true, position: 'top' }
+                },
+                scales: {
+                    y: { beginAtZero: true, grid: { display: false } },
+                    x: { grid: { display: false } }
+                }
+            }
+        });
+    </script>
+
+</body>
+
+</html>
